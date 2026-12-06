@@ -1,0 +1,156 @@
+/* 二维码显露 - 替换卡片样式（自带命名空间，尽量不受宿主页面影响） */
+
+.qrrev-box {
+  all: initial;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  position: relative;
+  padding: 12px 12px 13px;
+  border: 1px solid var(--qrrev-border, rgba(0, 0, 0, 0.13));
+  border-radius: 12px;
+  background: var(--qrrev-bg, #fff);
+  color: var(--qrrev-fg, #1f2328);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  max-width: 100%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  isolation: isolate;
+  animation: qrrev-in 0.22s ease-out;
+}
+
+@keyframes qrrev-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.qrrev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.qrrev-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--qrrev-soft, rgba(0, 0, 0, 0.04));
+  color: var(--qrrev-accent, #1a73e8);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.qrrev-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.qrrev-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--qrrev-sub, #6b7280);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.qrrev-btn:hover {
+  background: var(--qrrev-soft, rgba(0, 0, 0, 0.05));
+  color: var(--qrrev-fg, #1f2328);
+}
+
+.qrrev-btn:active {
+  transform: translateY(0.5px);
+}
+
+.qrrev-btn--ok,
+.qrrev-btn--ok:hover {
+  background: rgba(16, 163, 74, 0.12);
+  color: #0f9d58;
+}
+
+.qrrev-btn svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.qrrev-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 180px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 6px;
+}
+
+.qrrev-text {
+  display: block;
+  color: var(--qrrev-fg, #1f2328);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC",
+    "Microsoft YaHei", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+
+.qrrev-text--link {
+  color: var(--qrrev-accent, #1a73e8);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.qrrev-text--link:hover {
+  text-decoration-color: currentColor;
+}
+
+.qrrev-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.qrrev-body::-webkit-scrollbar-thumb {
+  background: var(--qrrev-border, rgba(0, 0, 0, 0.2));
+  border-radius: 3px;
+}
+
+.qrrev-body::-webkit-scrollbar-track {
+  background: transparent;
+}
